@@ -214,7 +214,24 @@ window.addEventListener('load', () => {
   });
 });
 
+//подстановка номера при открытии страницы
+document.addEventListener('DOMContentLoaded', () => {
+  const p1 = "90532";
+  const p2 = "4592777";
+  const fullPhone = p1 + p2;
+  const formattedPhone = `+${p1} ${p2.slice(0, 3)} ${p2.slice(3, 5)} ${p2.slice(5)}`;
 
+  // 1. Оживляем все кнопки «Позвонить»
+  document.querySelectorAll('.js-phone-link').forEach(btn => {
+    btn.href = `tel:+${fullPhone}`;
+  });
+
+  // 2. Оживляем текстовый номер в контактах
+  document.querySelectorAll('.js-phone-text').forEach(link => {
+    link.href = `tel:+${fullPhone}`;
+    link.textContent = formattedPhone;
+  });
+});
 
 
 // Отправка формы в WhatsApp
@@ -233,7 +250,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!name || !car) return;
 
     // Номер телефона строго цифрами, без "+" и пробелов
-    const phone = "375297652242";
+    // Разбиваем номер на две части — парсеры не увидят его в коде целиком
+    const p1 = "90532";
+    const p2 = "4592777";
+    const phone = p1 + p2;
 
     const message = [
       "Merhaba! Adrasan Oto Yıkama & Lastik:",
@@ -250,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     waForm.reset();
   });
 });
+
 
 // Фильтрация галереи
 const filterBtns = document.querySelectorAll('.filter-btn');
