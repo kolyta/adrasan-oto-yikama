@@ -45,7 +45,8 @@ const translations = {
     opt_tire: "Lastik Tamiri",
     opt_wash: "Oto Yıkama",
     opt_road: "Yol Yardım",
-    opt_other: "Diğer"
+    opt_other: "Diğer",
+    show_phone: "Numarayı göster"
   },
   en: {
     nav_services: "Services",
@@ -93,7 +94,8 @@ const translations = {
     opt_tire: "Tire Repair",
     opt_wash: "Car wash",
     opt_road: "Roadside Assistance",
-    opt_other: "Other"
+    opt_other: "Other",
+    show_phone: "Show phone number"
   },
   ru: {
     nav_services: "Услуги",
@@ -141,7 +143,8 @@ const translations = {
     opt_tire: "Ремонт шин",
     opt_wash: "Автомойка",
     opt_road: "Помощь на дороге",
-    opt_other: "Другое"
+    opt_other: "Другое",
+    show_phone: "Показать номер телефона"
   }
 };
 
@@ -214,22 +217,34 @@ window.addEventListener('load', () => {
   });
 });
 
+
+
 //подстановка номера при открытии страницы
 document.addEventListener('DOMContentLoaded', () => {
   const p1 = "90532";
   const p2 = "4592777";
   const fullPhone = p1 + p2;
-  const formattedPhone = `+${p1} ${p2.slice(0, 3)} ${p2.slice(3, 5)} ${p2.slice(5)}`;
+  const formattedPhone = `+90 532 459 27 77`;
 
-  // 1. Оживляем все кнопки «Позвонить»
+  // Кнопки «Позвонить сразу» (например, в главном экране Hero)
   document.querySelectorAll('.js-phone-link').forEach(btn => {
     btn.href = `tel:+${fullPhone}`;
   });
 
-  // 2. Оживляем текстовый номер в контактах
-  document.querySelectorAll('.js-phone-text').forEach(link => {
-    link.href = `tel:+${fullPhone}`;
-    link.textContent = formattedPhone;
+  // Скрытый номер в блоке контактов (показывается только после клика)
+  document.querySelectorAll('.js-phone-reveal').forEach(link => {
+    let isRevealed = false;
+
+    link.addEventListener('click', (e) => {
+      if (!isRevealed) {
+        e.preventDefault(); // Отменяем переход по "#" при первом клике
+        link.textContent = formattedPhone;
+        link.href = `tel:+${fullPhone}`;
+        link.removeAttribute('data-i18n'); // Чтобы смена языка не затёрла уже открытый номер
+        isRevealed = true;
+      }
+      // При втором клике браузер сам совершит звонок по tel:+905324592777
+    });
   });
 });
 
