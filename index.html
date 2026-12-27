@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1/0">
+    <title>Adrasan Oto Yıkama & Lastik | Oto Servis Adrasan</title>
+    <meta name="description" content="Adrasan Oto Yıkama, Lastik Tamiri ve Yol Yardım. Profesyonel araç bakımı, balans ve detaylı temizlik.">
+    <!-- Google Fonts с поддержкой турецкого и кириллицы -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <img src="resources/images/Logo_small.png" alt="Adrasan Oto Yıkama & Lastik" class="logo-img">
+            </a>
+
+            <nav class="nav" id="navMenu">
+                <a href="#services" data-i18n="nav_services">Hizmetler</a> <!--Услуги-->
+                <a href="#gallery" data-i18n="nav_gallery">Eserler galerisi</a> <!-- Галерея работ -->
+                <a href="#about" data-i18n="nav_about">Hakkımızda</a> <!--О нас -->
+                <a href="#contacts" data-i18n="nav_contacts">İletişim</a> <!--Контакты-->
+            </nav>
+
+            <div class="header-actions">
+                <!-- Переключатель языков -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="tr">TR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                </div>
+                <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный экран (Hero) -->
+    <section class="hero">
+        <div calss="container hero-content">
+            <span calss="badge" data-i18n="hero_badge">Adrasan / Kumluca / Antalya </span>
+            <h1 data-i18n="hero_title">Adrasan'da Hızlı Lastik Tamiri ve Profesyonel Oto Yıkama</h1> <!--Быстрый ремонт шин и профессиональная автомойка в Адрасане.-->
+            <p data-i18n="hero_subtitle">Lastik değişimi, balans ayarı, yerinde yol yardım ve detaylı iç-dış araç temizliği. Güvenli sürüş için yanınızdayız 7/24</p> <!--Замена шин, балансировка колес, помощь на дороге на месте, а также тщательная чистка салона и кузова автомобиля. Мы здесь, чтобы обеспечить вашу безопасность за рулем.-->
+
+            <div class="hero-buttons">
+                <a href="#" id="heroWaBtn" class="btn btn-whatsapp" data-i18n="btn_whatsapp">
+                    💬 WhatsApp'tan Yazın
+                </a>
+                <script>
+                    document.getElementById('heroWaBtn').addEventListener('click', (e) => {
+                      e.preventDefault();
+                      const phone = "375297652242"; // Номер строго цифрами без +
+                      const text = "Merhaba! Adrasan Oto Yıkama & Lastik";
+
+                      // Важно: именно https://whatsapp.com и путь /send
+                      const url = new URL("https://wa.me/");
+                      url.searchParams.set("phone", phone);
+                      url.searchParams.set("text", text);
+
+                      window.open(url.toString(), "_blank");
+                    });
+                </script>
+
+                <a href="tel:+375297652242" class="btn btn-call" data-i18n="btn_call">
+                    📞 Hemen Ara
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="services_title">Hizmetlerimiz</h2>
+            <div class="services-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="srv_1_title">Lastik Tamiri & Değişimi</h3>
+                    <p data-i18n="srv_1_desc">Patlak lastik onarımı, mevsimlik lastik değişimi ve supap kontrolü.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="8"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                        </svg>️
+                    </div>
+                    <h3 data-i18n="srv_2_title">Balans Ayarı</h3>
+                    <p data-i18n="srv_2_desc">Direksiyon titremesini önleyen hassas bilgisayarlı tekerlek balans ayarı.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s-7-5.5-7-12a7 7 0 1 1 14 0c0 6.5-7 12-7 12z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="srv_3_title">Adrasan Yol Yardım</h3>
+                    <p data-i18n="srv_3_desc">Yolda mı kaldınız? Konumunuzu WhatsApp'tan gönderin, hızlıca gelelim.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/>
+                            <path d="M9 17h6"/>
+                            <circle cx="17" cy="17" r="2"/>
+                            <path d="M12 3v2M15.5 4.5l-1 1M8.5 4.5l1 1"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="srv_4_title">İç & Dış Oto Yıkama</h3>
+                    <p data-i18n="srv_4_desc">Köpüklü dış yıkama, jant temizliği ve detaylı iç vakumlama.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            <path d="M9.5 14.5a3.5 3.5 0 0 0 5 0"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="srv_5_title">Detaylı İç Temizlik</h3>
+                    <p data-i18n="srv_5_desc">Koltuk yıkama, tavan temizliği ve klima dezenfeksiyonu.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <h3 data-i18n="srv_6_title">Hızlı Sıvı & Akü Kontrolü</h3>
+                    <p data-i18n="srv_6_desc">Motor yağı, antifriz, cam suyu tamamlama ve akü takviye hizmeti.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея работ -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="gallery_title">Çalışmalarımız & Tesisimiz</h2>
+
+            <!-- Кнопки фильтрации -->
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all" data-i18n="flt_all">Tümü</button>
+                <button class="filter-btn" data-filter="wash" data-i18n="flt_wash">Oto Yıkama</button>
+                <button class="filter-btn" data-filter="service" data-i18n="flt_service">Tesis & Yol Yardım</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="service">
+                    <img src="resources/images/cars/build.jpg" alt="Adrasan Oto Yıkama & Lastik Servis Binası" loading="lazy">
+                    <div class="gallery-caption">Adrasan Servis Merkezimiz</div>
+                </div>
+                <div class="gallery-item" data-category="wash">
+                    <img src="resources/images/cars/car_5_5.jpg" alt="VW Passat Detaylı Yıkama" loading="lazy">
+                    <div class="gallery-caption">Detaylı Dış Yıkama & Parlaklık</div>
+                </div>
+                <div class="gallery-item" data-category="wash">
+                    <img src="resources/images/cars/car_3_3.jpg" alt="Klasik Araç Yıkama" loading="lazy">
+                    <div class="gallery-caption">Özenli Klasik Araç Bakımı</div>
+                </div>
+                <div class="gallery-item" data-category="wash">
+                    <img src="resources/images/cars/car_6_6.jpg" alt="Nissan Pick-up Arazi Aracı Yıkama" loading="lazy">
+                    <div class="gallery-caption">4x4 Arazi Araçları Temizliği</div>
+                </div>
+                <div class="gallery-item" data-category="wash">
+                    <img src="resources/images/cars/car_2_2.jpg" alt="Dacia Duster Oto Yıkama" loading="lazy">
+                    <div class="gallery-caption">Köpüklü Yıkama & Jant Bakımı</div>
+                </div>
+                <div class="gallery-item" data-category="service">
+                    <img src="resources/images/cars/car_4_4.jpg" alt="Adrasan Oto Yıkama & Lastik Servis Binası" loading="lazy">
+                    <div class="gallery-caption">Gövde onarımı</div>
+                </div>
+                <div class="gallery-item" data-category="service">
+                    <img src="resources/images/cars/car_1_1.jpg" alt="Adrasan Oto Yıkama & Lastik Servis Binası" loading="lazy">
+                    <div class="gallery-caption">lastik servisi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества / О нас -->
+    <section id="about" class="section section-dark">
+        <div class="container about-grid">
+            <div>
+                <h2 class="section-title" style="text-align: left;" data-i18n="about_title">Neden Biz?</h2>
+                <p class="about-text" data-i18n="about_text">
+                    Adrasan bölgesinde hem yerel halkımıza hem de tatil için gelen misafirlerimize dürüst, hızlı ve kaliteli hizmet sunuyoruz. Sabit fiyat politikamız ve modern ekipmanlarımızla aracınız emin ellerde.
+                </p>
+                <ul class="benefits-list">
+                    <li data-i18n="ben_1">✅ Şeffaf ve uygun fiyatlar</li>
+                    <li data-i18n="ben_2">✅ Turistler ve yerel sürücüler için hızlı çözüm</li>
+                    <li data-i18n="ben_3">✅ Modern ekipman ve titiz işçilik</li>
+                </ul>
+            </div>
+            <div class="about-box">
+                <h3 data-i18n="work_hours_title">Çalışma Saatleri</h3>
+                <p data-i18n="work_hours_days">Pazartesi - Cumartesi: 08:30 – 20:00</p>
+                <p data-i18n="work_hours_sun">Pazar: Acil Lastik Yol Yardım</p>
+                <hr>
+                <p class="promo-note" data-i18n="promo_note">💡 Lastik değişimi yaptıran müşterilerimize dış yıkama indirimli!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты и Карта -->
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contacts_title">İletişim & Konum</h2>
+            <div class="contacts-grid">
+                <div class="contact-info">
+                    <div class="contact-details">
+                        <!-- Адрес -->
+                        <p class="contact-row">
+                          <span class="contact-icon">
+                            <svg viewBox="0 0 24 24">
+                              <path d="M12 22s-7-5.5-7-12a7 7 0 1 1 14 0c0 6.5-7 12-7 12z"/>
+                              <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                          </span>
+                            <span>Adrasan Mah., Kumluca / Antalya, Türkiye</span>
+                        </p>
+
+                        <!-- Телефон -->
+                        <p class="contact-row">
+                          <span class="contact-icon">
+                            <svg viewBox="0 0 24 24">
+                              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                          </span>
+                          <a href="tel:+375297652242">+375297652242</a>
+                        </p>
+
+                        <!-- Instagram -->
+                        <p class="contact-row">
+                          <span class="contact-icon">
+                            <svg viewBox="0 0 24 24">
+                              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                          </span>
+                          <a href="https://instagram.com" target="_blank" rel="noopener">@adrasanotoyikamalastik</a>
+                        </p>
+                    </div>
+
+                    <!-- Форма отправки заявки прямо в WhatsApp (не требует платного бэкенда!) -->
+                    <form id="waForm" class="contact-form">
+                        <h4 data-i18n="form_title">Hızlı Randevu / Fiyat Sor</h4>
+
+                        <!-- Ограничение: до 40 символов для имени -->
+                        <input type="text" id="clientName" required maxlength="40" placeholder="Adınız" data-i18n-placeholder="form_name">
+
+                        <!-- Ограничение: до 50 символов для марки и модели авто -->
+                        <input type="text" id="carModel" required maxlength="50" placeholder="Araç Modeli" data-i18n-placeholder="form_type_car">
+
+                        <select id="serviceSelect">
+                            <option value="Lastik Tamiri" data-i18n="opt_tire">Lastik Tamiri</option>
+                            <option value="Oto Yıkama" data-i18n="opt_wash">Oto Yıkama</option>
+                            <option value="Yol Yardım" data-i18n="opt_road">Yol Yardım</option>
+                            <option value="Diğer" data-i18n="opt_other">Diğer</option>
+                        </select>
+
+                        <button type="submit" class="btn btn-whatsapp" data-i18n="form_btn">WhatsApp ile Gönder</button>
+                    </form>
+                </div>
+
+                <!-- Встроенная Google Карта Адрасана -->
+                <div class="map-wrapper">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13744.30046316669!2d30.422206804463755!3d36.330300293027875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14c23992d52b10e3%3A0x6b6db000f57ebf0!2z0JDQtNGA0LDRgdCw0L0sIEFkcmFzYW4sIDA3MzUwINCa0YPQvNC70YPQtNC20LAv0JDQvdGC0LDQu9C40Y8sINCi0YPRgNGG0LjRjw!5e1!3m2!1sru!2sby!4v1797519359227!5m2!1sru!2sby"
+                            width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Adrasan Oto Yıkama & Lastik. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

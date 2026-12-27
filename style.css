@@ -1,0 +1,1030 @@
+css
+
+:root {
+  --bg-main: #121110;         /* Глубокий графит с тёплым оттенком */
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --text-light: #f5f3ef;      /* Мягкий тёплый белый */
+  --text-muted: #9e988f;
+  --accent: #f3b11b;          /* Тёплое закатное золото с вывески */
+  --accent-light: #ffd25a;    /* Светлый блик золота */
+  --gold-border: rgba(243, 177, 27, 0.25);
+  --gold-glow: rgba(243, 177, 27, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Шапка */
+/* --- Сама шапка --- */
+.header {
+  --header-bg: #121110;
+    --header-text: #f5f3ef;
+    --header-muted: #b5afa6;
+    --header-gold: #f3b11b;
+    --header-gold-light: #ffd25a;
+    --header-card: rgba(255, 255, 255, 0.08);
+    --header-border: rgba(243, 177, 27, 0.3);
+    --header-glow: rgba(243, 177, 27, 0.25);
+
+    background: linear-gradient(180deg, rgba(18, 17, 16, 0.98) 0%, rgba(24, 21, 18, 0.94) 100%) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--header-text) !important;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--header-border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    transition: all 0.3s ease;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 84px;
+  gap: 24px;
+}
+
+/* --- Логотип --- */
+.header .logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.header .logo:hover {
+  transform: scale(1.02);
+  opacity: 0.92;
+}
+
+.header .logo-img {
+  height: 60px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* --- Навигация --- */
+.header .nav {
+  display: flex;
+  gap: 28px;
+}
+
+.header .nav a {
+  position: relative;
+  color: var(--header-text) !important;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+.header .nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--header-gold), var(--header-gold-light));
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--header-glow);
+  transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.header .nav a:hover {
+  color: var(--header-gold-light) !important;
+}
+
+.header .nav a:hover::after {
+  width: 100%;
+}
+
+/* --- Правая часть: языки, кнопка действия, бургер --- */
+.header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header .lang-switcher {
+  display: flex;
+  background: var(--header-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.header .lang-btn {
+  background: transparent !important;
+  border: none;
+  color: var(--header-muted) !important;
+  padding: 5px 10px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border-radius: 7px;
+  transition: all 0.25s ease;
+}
+
+.header .lang-btn:hover:not(.active) {
+  color: var(--header-text) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.header .lang-btn.active {
+  background: linear-gradient(135deg, var(--header-gold) 0%, #d8920c 100%) !important;
+  color: #121110 !important;
+  box-shadow: 0 2px 10px var(--header-glow);
+}
+
+.header .header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #121110 !important;
+  background: linear-gradient(135deg, var(--header-gold-light) 0%, var(--header-gold) 100%) !important;
+  box-shadow: 0 4px 15px var(--header-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header .header-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(243, 177, 27, 0.4);
+}
+
+
+/* --- Мобильное меню (экраны до 900px) --- */
+@media (max-width: 900px) {
+  .header .burger {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(243, 177, 27, 0.35) !important;
+    border-radius: 10px;
+    color: #f3b11b !important;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .header .burger:hover {
+    background: rgba(243, 177, 27, 0.18) !important;
+    box-shadow: 0 0 12px rgba(243, 177, 27, 0.28);
+  }
+
+  /* Сама выпадающая панель меню (перебиваем белый фон из старых стилей) */
+  .header .nav,
+  #navMenu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 16px 20px 22px !important;
+    background: #141312 !important;
+    border-bottom: 1px solid rgba(243, 177, 27, 0.35) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75) !important;
+    z-index: 999 !important;
+  }
+
+  /* Пункты меню внутри открытого списка */
+  .header .nav a,
+  #navMenu a {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px 16px !important;
+    color: #f5f3ef !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 10px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+  }
+
+  .header .nav a::after,
+  #navMenu a::after {
+    display: none !important;
+  }
+
+  /* Подсветка пункта при нажатии или наведении */
+  .header .nav a:hover,
+  .header .nav a:active,
+  #navMenu a:hover,
+  #navMenu a:active {
+    background: rgba(243, 177, 27, 0.16) !important;
+    border-color: #f3b11b !important;
+    color: #ffd25a !important;
+  }
+}
+
+/* --- Адаптивность под планшеты и смартфоны --- */
+/* На экранах шире 900px кнопка бургера всегда скрыта */
+@media (min-width: 901px) {
+  #burgerBtn,
+  .header .burger {
+    display: none !important;
+  }
+}
+
+/* На экранах 900px и меньше — показываем бургер */
+@media (max-width: 900px) {
+  #burgerBtn,
+  .header .burger {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    height: 70px;
+  }
+
+  .header .logo-img {
+    height: 48px;
+  }
+}
+
+@media (max-width: 540px) {
+  .header-inner {
+    gap: 10px;
+  }
+
+  .header .header-cta span {
+    display: none;
+  }
+}
+
+/* --- Мобильное меню (экраны до 900px) --- */
+@media (max-width: 900px) {
+  /* Скрываем меню по умолчанию */
+  .header .nav,
+  #navMenu {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 16px 20px 22px !important;
+    background: #141312 !important;
+    border-bottom: 1px solid rgba(243, 177, 27, 0.35) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75) !important;
+    z-index: 999 !important;
+  }
+
+  /* Показываем меню ТОЛЬКО когда добавлен класс .is-open */
+  .header .nav.is-open,
+  #navMenu.is-open {
+    display: flex !important;
+  }
+}
+
+
+
+
+/* Hero секция */
+.hero {
+  position: relative;
+  /* Базовый цвет подложки, сквозь который будет просвечивать картинка */
+  background:
+    radial-gradient(circle at 50% 25%, rgba(243, 177, 27, 0.16) 0%, transparent 65%),
+    linear-gradient(180deg, #161412 0%, #121110 100%);
+  color: #f5f3ef;
+  padding: 110px 0 95px;
+  text-align: center;
+  border-bottom: 1px solid rgba(243, 177, 27, 0.22);
+  overflow: hidden;
+}
+
+/* Отдельный слой для самой картинки с регулируемой прозрачностью */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('resources/images/hero-bg.jpg') center/cover no-repeat;
+  opacity: 0.25; /* Регулируйте прозрачность от 0.1 (почти не видно) до 1 (полная яркость) */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Поднимаем весь текст и кнопки поверх полупрозрачного фона */
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Бейдж (например: "ADRASAN • 7/24 YOL YARDIM & OTO YIKAMA") */
+.hero .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(243, 177, 27, 0.12);
+  color: #ffd25a;
+  border: 1px solid rgba(243, 177, 27, 0.45);
+  padding: 6px 18px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  box-shadow: 0 0 20px rgba(243, 177, 27, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+/* Главный заголовок */
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  font-weight: 800;
+  max-width: 840px;
+  margin: 0 auto 18px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+}
+
+/* Если захотите выделить ключевое слово в заголовке золотым цветом через <span> */
+.hero h1 span {
+  background: linear-gradient(135deg, #ffd25a 0%, #f3b11b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Подзаголовок / описание */
+.hero p {
+  color: #d6d0c7;
+  max-width: 640px;
+  margin: 0 auto 38px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+/* Контейнер кнопок */
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Базовый стиль кнопок */
+.hero .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.hero .btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+/* Кнопка WhatsApp — благородный изумрудно-зелёный градиент */
+.hero .btn-whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.3);
+}
+
+.hero .btn-whatsapp:hover {
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+}
+
+/* Кнопка звонка / записи — фирменное закатное золото с тёмным контрастным текстом */
+.hero .btn-call {
+  background: linear-gradient(135deg, #ffd25a 0%, #f3b11b 100%);
+  color: #121110;
+  box-shadow: 0 6px 22px rgba(243, 177, 27, 0.35);
+}
+
+.hero .btn-call:hover {
+  box-shadow: 0 10px 28px rgba(243, 177, 27, 0.5);
+}
+
+/* Адаптация под мобильные */
+@media (max-width: 768px) {
+  .hero {
+    padding: 80px 0 70px;
+  }
+
+  .hero .btn {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+
+
+
+/* Секции и карточки */
+/* --- Базовая светлая секция (тёплый песочно-кремовый оттенок) --- */
+.section {
+  position: relative;
+  padding: 85px 0;
+  background: #f6f3ec; /* Мягкий тёплый оттенок слоновой кости / травертина */
+  color: #181614;      /* Глубокий графит для основного текста */
+  border-bottom: 1px solid rgba(217, 152, 16, 0.22);
+}
+
+/* Тёмная секция остаётся для чередования (например, для отзывов или блока 7/24) */
+.section-dark {
+  background: radial-gradient(circle at 50% 0%, rgba(243, 177, 27, 0.08) 0%, transparent 65%),
+              #141312;
+  color: #f5f3ef;
+}
+
+/* Заголовок светлой секции */
+.section-title {
+  position: relative;
+  text-align: center;
+  font-size: clamp(1.75rem, 3.5vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #161412;
+  margin-bottom: 52px;
+  padding-bottom: 16px;
+}
+
+/* Заголовок внутри тёмной секции автоматически становится светлым */
+.section-dark .section-title {
+  color: #ffffff;
+}
+
+/* Фирменная золотая линия под заголовком */
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, #e09c10 0%, #f7be2e 100%);
+  border-radius: 3px;
+  box-shadow: 0 2px 10px rgba(224, 156, 16, 0.35);
+}
+
+/* --- Сетка карточек --- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 26px;
+}
+
+/* --- Светлая премиальная карточка --- */
+.card {
+  position: relative;
+  background: #ffffff;
+  padding: 32px 28px;
+  border-radius: 16px;
+  border: 1px solid rgba(24, 22, 20, 0.07);
+  /* Мягкая тёплая тень без грязи */
+  box-shadow: 0 10px 30px rgba(24, 20, 15, 0.05);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+/* Золотая полоска сверху при наведении */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e09c10, #ffd25a, #e09c10);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(224, 156, 16, 0.45);
+  box-shadow: 0 18px 40px rgba(24, 20, 15, 0.1), 0 0 20px rgba(243, 177, 27, 0.12);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Подложка под иконку: тёмный графит с золотом — связывает светлую карточку с шапкой */
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  font-size: 1.9rem;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: #181614;
+  border: 1px solid rgba(243, 177, 27, 0.4);
+  color: #ffd25a;
+  box-shadow: 0 6px 16px rgba(24, 22, 20, 0.18);
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover .card-icon {
+  transform: scale(1.06);
+  background: linear-gradient(135deg, #f3b11b 0%, #d8920c 100%);
+  color: #181614;
+  box-shadow: 0 8px 20px rgba(243, 177, 27, 0.35);
+}
+
+/* Заголовок карточки */
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #161412;
+  transition: color 0.25s ease;
+}
+
+.card:hover h3 {
+  color: #b87c07; /* Насыщенный медово-золотой цвет, который отлично читается на белом фоне */
+}
+
+/* Описание услуги */
+.card p {
+  color: #57524b; /* Тёплый серо-коричневый графит вместо холодного серого */
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Если карточка окажется внутри .section-dark, она автоматически станет тёмной */
+.section-dark .card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.section-dark .card h3 {
+  color: #ffffff;
+}
+
+.section-dark .card p {
+  color: #b8b2a8;
+}
+
+/*Иканка-пиктограммы*/
+.card-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor; /* Берет золотой цвет из .card-icon и тёмный при наведении */
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-icon svg {
+  transform: scale(1.08);
+}
+/* Адаптация под мобильные */
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    margin-bottom: 36px;
+  }
+
+  .card {
+    padding: 26px 22px;
+  }
+}
+
+
+/* Галерея */
+/* --- Фильтры галереи --- */
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+/* Обычная (неактивная) кнопка фильтра */
+.filter-btn {
+  background: #ffffff;
+  color: #3d3934;
+  border: 1px solid rgba(24, 22, 20, 0.14);
+  padding: 10px 22px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(24, 20, 15, 0.04);
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Наведение на неактивную кнопку */
+.filter-btn:hover:not(.active) {
+  border-color: #d8920c;
+  color: #161412;
+  background: #fffcf5;
+  transform: translateY(-1px);
+}
+
+/* Нажатая (активная) кнопка — контрастный графит с фирменным золотом */
+.filter-btn.active {
+  background: linear-gradient(135deg, #1c1a17 0%, #121110 100%) !important;
+  color: #ffd25a !important;
+  border-color: #f3b11b !important;
+  box-shadow: 0 6px 18px rgba(24, 22, 20, 0.22), 0 0 12px rgba(243, 177, 27, 0.2);
+  transform: translateY(-1px);
+}
+
+/* --- Сетка фотографий --- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #141312;
+  border: 1px solid rgba(24, 22, 20, 0.08);
+  box-shadow: 0 10px 26px rgba(24, 20, 15, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(243, 177, 27, 0.5);
+  box-shadow: 0 16px 36px rgba(24, 20, 15, 0.18);
+}
+
+.gallery-item.hide {
+  display: none;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Подпись внизу фотографии — тёплый графитовый градиент с золотой полоской */
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(18, 17, 16, 0.88) 55%, rgba(18, 17, 16, 0.96) 100%);
+  color: #f5f3ef;
+  padding: 28px 18px 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.gallery-item:hover .gallery-caption {
+  color: #ffd25a;
+  border-bottom-color: #f3b11b;
+}
+
+/* О нас */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-text {
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+.benefits-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-box {
+  background: var(--bg-card);
+  padding: 28px;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--accent);
+}
+
+.about-box hr {
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin: 16px 0;
+}
+
+.promo-note {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Контакты */
+/* --- Сетка контактов и карты --- */
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 36px;
+  align-items: stretch;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contact-info p {
+  margin-bottom: 14px;
+  color: #3d3934;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.contact-info a {
+  color: #161412;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(216, 146, 12, 0.6);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-info a:hover {
+  color: #b87c07;
+  border-bottom-color: #b87c07;
+}
+
+/* --- Форма «Быстрая запись» (премиальный графит с золотом) --- */
+.contact-form {
+  position: relative;
+  margin-top: 24px;
+  background: linear-gradient(145deg, #1b1916 0%, #121110 100%);
+  color: #f5f3ef;
+  padding: 30px 28px;
+  border-radius: 16px;
+  border: 1px solid rgba(243, 177, 27, 0.35);
+  box-shadow: 0 16px 38px rgba(24, 20, 15, 0.16), 0 0 24px rgba(243, 177, 27, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+/* Золотой световой блик по верхнему краю формы */
+.contact-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e09c10, #ffd25a, #e09c10);
+}
+
+/* Заголовок внутри формы (если есть h3 или h4) */
+.contact-form h3,
+.contact-form h4 {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* Поля ввода и выпадающий список */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 13px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #9e988f;
+}
+
+/* Подсветка золотом при клике в поле */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #f3b11b;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(243, 177, 27, 0.18);
+}
+
+/* Тёмный фон для выпадающих пунктов списка <option> */
+.contact-form select option {
+  background: #181614;
+  color: #f5f3ef;
+}
+
+/* Кнопка отправки формы */
+.contact-form button,
+.contact-form .btn {
+  margin-top: 4px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #ffd25a 0%, #f3b11b 100%);
+  color: #121110;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(243, 177, 27, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.contact-form button:hover,
+.contact-form .btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 26px rgba(243, 177, 27, 0.45);
+}
+
+/* Строка контакта с иконкой */
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  color: #3d3934;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Графитово-золотая капсула под SVG-иконку */
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #181614;
+  border: 1px solid rgba(243, 177, 27, 0.4);
+  color: #ffd25a;
+  box-shadow: 0 4px 12px rgba(24, 22, 20, 0.14);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.contact-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* Эффект при наведении на строку контакта */
+.contact-row:hover .contact-icon {
+  transform: scale(1.06);
+  background: linear-gradient(135deg, #f3b11b 0%, #d8920c 100%);
+  color: #181614;
+}
+
+
+/* --- Блок с картой --- */
+.map-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 420px;
+  border: 1px solid rgba(217, 152, 16, 0.3);
+  box-shadow: 0 12px 32px rgba(24, 20, 15, 0.12);
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+/* --- Подвал (Footer) --- */
+.footer {
+  background: #121110;
+  color: #9e988f;
+  text-align: center;
+  padding: 32px 0;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(243, 177, 27, 0.25);
+}
+
+/* --- Адаптация под планшеты и смартфоны --- */
+@media (max-width: 900px) {
+  .contacts-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .map-wrapper {
+    min-height: 340px;
+  }
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--bg-main);
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .nav.open {
+    display: flex;
+  }
+  .burger {
+    display: block;
+  }
+  .about-grid,
+  .contacts-grid {
+    grid-template-columns: 1fr;
+  }
+}
