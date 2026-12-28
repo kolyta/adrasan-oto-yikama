@@ -46,7 +46,8 @@ const translations = {
     opt_wash: "Oto Yıkama",
     opt_road: "Yol Yardım",
     opt_other: "Diğer",
-    show_phone: "Numarayı göster"
+    show_phone: "Numarayı göster",
+    open_map: "📍 Google Haritalar'da Aç"
   },
   en: {
     nav_services: "Services",
@@ -95,7 +96,8 @@ const translations = {
     opt_wash: "Car wash",
     opt_road: "Roadside Assistance",
     opt_other: "Other",
-    show_phone: "Show phone number"
+    show_phone: "Show phone number",
+    open_map: "📍 Open in Google Maps"
   },
   ru: {
     nav_services: "Услуги",
@@ -144,7 +146,8 @@ const translations = {
     opt_wash: "Автомойка",
     opt_road: "Помощь на дороге",
     opt_other: "Другое",
-    show_phone: "Показать номер телефона"
+    show_phone: "Показать номер телефона",
+    open_map: "📍 Открыть маршрут в Google Картах"
   }
 };
 
@@ -173,6 +176,24 @@ langButtons.forEach(btn => {
       el.placeholder = translations[lang][key];
     }
   });
+
+  // Автоматическая смена языка Google Карты
+    const mapIframe = document.getElementById('googleMap');
+    if (mapIframe) {
+      const mapLangCodes = {
+        tr: '!5m2!1str!2str',
+        ru: '!5m2!1sru!2sru',
+        en: '!5m2!1sen!2sus'
+      };
+
+      const targetCode = mapLangCodes[lang] || mapLangCodes.tr;
+      const currentSrc = mapIframe.getAttribute('src');
+
+      // Заменяем старый код языка в URL карты на новый
+      if (currentSrc && !currentSrc.includes(targetCode)) {
+        mapIframe.setAttribute('src', currentSrc.replace(/!5m2!1s[a-z]{2}!2s[a-z]{2}/i, targetCode));
+      }
+    }
 
   });
 });

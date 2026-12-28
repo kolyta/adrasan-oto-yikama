@@ -982,6 +982,24 @@ body {
   border: 0;
 }
 
+.map-direct-btn {
+  display: block;
+  text-align: center;
+  padding: 13px 16px;
+  background: #181614;
+  color: #ffd25a;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border-top: 1px solid rgba(243, 177, 27, 0.3);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.map-direct-btn:hover {
+  background: #f3b11b;
+  color: #121110;
+}
+
 /* --- Подвал (Footer) --- */
 .footer {
   background: #121110;
